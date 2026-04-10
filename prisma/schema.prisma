@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+generator pothos {
+  provider     = "prisma-pothos-types"
+  clientOutput = "../app/generated/prisma"
+  output       = "../lib/pothos-prisma-types.ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String?   @unique
+  image     String?
+  role      Role      @relation(fields: [roleId], references: [id])
+  roleId    Int
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
+
+model Role {
+  id         Int                @id @default(autoincrement())
+  name       String             @unique
+  users      User[]
+  permisions RoleOnPermission[]
+}
+
+model Permission {
+  id          Int                @id @default(autoincrement())
+  resource    String
+  action      String
+  description String?            @db.VarChar(255)
+  roles       RoleOnPermission[]
+
+  @@unique([resource, action])
+}
+
+model RoleOnPermission {
+  role         Role       @relation(fields: [roleId], references: [id])
+  roleId       Int
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  permissionId Int
+  assignedBy   String
+  assignedAt   DateTime   @default(now())
+
+  @@id([roleId, permissionId])
+}
