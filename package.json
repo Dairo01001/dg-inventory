@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@apollo/client": "^4.1.7",
+    "@apollo/client-integration-nextjs": "^0.14.5",
     "@pothos/core": "^4.12.0",
     "@pothos/plugin-prisma": "^4.14.3",
     "@prisma/adapter-pg": "^7.7.0",
@@ -20,7 +21,8 @@
     "next": "16.2.3",
     "pg": "^8.20.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
